@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Config de CycloneDDS para el HOST en MODO B (Fase 6, red aislada g1lab).
+
+  Diferencia con cyclonedds.xml (Modo A, localhost): acá el robot y el operador
+  deben anunciarse por la interfaz del bridge del lab (192.168.123.1) y NO por la
+  WiFi. Usamos descubrimiento UNICAST hacia Kali (192.168.123.50), igual que el
+  patrón localhost que ya funciona: no depende del multicast del bridge virtual.
+
+  Uso en el host (robot y operador), antes de lanzarlos:
+    export CYCLONEDDS_URI=file://$PWD/config/cyclonedds-lab.xml
+-->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain id="any">
+    <General>
+      <Interfaces>
+        <NetworkInterface address="192.168.123.1" multicast="false"/>
+      </Interfaces>
+      <AllowMulticast>false</AllowMulticast>
+    </General>
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <Peers>
+        <Peer address="192.168.123.1"/>    <!-- LOCAL: robot <-> operador en el MISMO host -->
+        <Peer address="192.168.123.50"/>   <!-- VM Kali (atacante) -->
+      </Peers>
+    </Discovery>
+  </Domain>
+</CycloneDDS>

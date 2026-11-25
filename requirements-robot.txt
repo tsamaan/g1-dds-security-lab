@@ -1,0 +1,8 @@
+# Dependencias para la máquina ROBOT/OPERADOR (la notebook con el simulador).
+# Versiones alineadas con el G1 real para dar fidelidad.
+mujoco==3.11.0
+cyclonedds==0.10.2
+
+# unitree_sdk2py se usa recién en la 2da iteración (realismo máximo).
+# Está instalado editable desde ~/unitree_libs/unitree_sdk2_python.
+# unitree_sdk2py==1.0.1

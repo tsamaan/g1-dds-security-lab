@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Config de CycloneDDS para la VM KALI (el atacante) en MODO B (Fase 6).
+
+  Espejo de cyclonedds-lab.xml: Kali se anuncia por su interfaz del lab
+  (192.168.123.50) y descubre al host por UNICAST (192.168.123.1). Sin esto,
+  comun/dds.py forzaría la config localhost y Kali nunca vería al robot.
+
+  Uso en Kali, antes de correr atacante.cli:
+    export CYCLONEDDS_URI=file://$PWD/config/cyclonedds-lab-kali.xml
+
+  Requiere que Kali tenga la IP 192.168.123.50 (fija; ver README). Si le asignás
+  otra IP, cambiá el address de abajo para que coincida.
+-->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain id="any">
+    <General>
+      <Interfaces>
+        <NetworkInterface address="192.168.123.50" multicast="false"/>
+      </Interfaces>
+      <AllowMulticast>false</AllowMulticast>
+    </General>
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <Peers>
+        <Peer address="192.168.123.1"/>   <!-- host (robot + operador) -->
+      </Peers>
+    </Discovery>
+  </Domain>
+</CycloneDDS>

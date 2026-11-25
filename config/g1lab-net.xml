@@ -1,0 +1,27 @@
+<!--
+  Red libvirt AISLADA para el lab (Fase 6).
+
+  Define un switch virtual 'g1lab' en 192.168.123.0/24 (la subred real del G1).
+  SIN elemento <forward> => red aislada: conecta host <-> VM pero NO rutea a tu
+  LAN real ni a internet. El "ataque" no puede escapar del lab.
+
+  El host queda con 192.168.123.1 en el bridge. La VM Kali toma una IP por DHCP;
+  para que las IPs sean deterministas, fijamos Kali en 192.168.123.50 (ver README).
+
+  Cargar (lo hace el usuario a mano):
+    virsh net-define config/g1lab-net.xml
+    virsh net-start g1lab
+    virsh net-autostart g1lab
+-->
+<network>
+  <name>g1lab</name>
+  <bridge name="virbr-g1lab" stp="on" delay="0"/>
+  <ip address="192.168.123.1" netmask="255.255.255.0">
+    <dhcp>
+      <range start="192.168.123.50" end="192.168.123.99"/>
+      <!-- IP fija para Kali: la placa 'g1lab' de la VM usa este MAC (ver README Fase 6).
+           Si recreás la VM, poné este mismo MAC en su placa de g1lab, o cambialo acá. -->
+      <host mac="52:54:00:3a:50:50" name="kali-lab" ip="192.168.123.50"/>
+    </dhcp>
+  </ip>
+</network>

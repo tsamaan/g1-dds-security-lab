@@ -1,0 +1,3 @@
+# Dependencias para la máquina ATACANTE (Kali en Fase 6, o el host para depurar).
+# El atacante NO necesita MuJoCo: solo habla por el canal DDS.
+cyclonedds==0.10.2

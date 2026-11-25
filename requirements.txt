@@ -1,0 +1,5 @@
+# Entorno COMPLETO del lab (host con robot + operador + atacante para depurar).
+# En Kali, instalá SOLO requirements-atacante.txt (no necesita MuJoCo).
+#   robot/operador:  pip install -r requirements-robot.txt
+#   atacante (Kali): pip install -r requirements-atacante.txt
+-r requirements-robot.txt

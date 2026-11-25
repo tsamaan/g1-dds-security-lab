@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Config de CycloneDDS para la FASE HOST-ONLY del lab.
+
+  Problema: por defecto el descubrimiento DDS usa multicast, y en muchos hosts
+  (WiFi, interfaces sin loopback de multicast) dos procesos en la misma máquina
+  no se encuentran. Acá forzamos descubrimiento por UNICAST a localhost, que es
+  robusto y no depende del multicast.
+
+  Más adelante (Fase 6, VM Kali) se cambia por una config con la interfaz del
+  bridge aislado (192.168.123.x) y Peers hacia la IP de Kali.
+-->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain id="any">
+    <General>
+      <Interfaces>
+        <NetworkInterface address="127.0.0.1" multicast="false"/>
+      </Interfaces>
+      <AllowMulticast>false</AllowMulticast>
+    </General>
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <Peers>
+        <Peer address="localhost"/>
+      </Peers>
+    </Discovery>
+  </Domain>
+</CycloneDDS>
